@@ -7,15 +7,15 @@ export const personalInfo = {
   name: "Nguyễn Nam Trung Nguyên",
   nameShort: "Trung Nguyên",
   nickname: "TN Dev",
-  role: "Software Engineering Student",
+  role: "Software Engineering",
   roleAlt: "Backend / Full Stack Developer",
-  tagline: "Building practical web apps with React, Spring Boot, and Node.js",
+  tagline: "Building practical web apps with React, Spring Boot, SQL",
   description:
-    "Software Engineering student at Industrial University of Ho Chi Minh City, focused on building full-stack web applications with React, Java/Spring Boot, and databases. I enjoy turning ideas into working products, learning by building, and improving code quality through real projects.",
+    "Software Engineering student at Industrial University of Ho Chi Minh City, focused on building full-stack web applications with React, Java/Spring Boot, and SQL. I enjoy turning ideas into working products, learning by building, and improving code quality through real projects.",
   location: "Ho Chi Minh City, Vietnam",
   email: "nguyennamtrungnguyen@gmail.com",
   phone: "0825570615",
-  website: "",
+  website: "https://nguyennamtrungnguyen.vercel.app/",
   resumeUrl: "",
   avatar: "/avatar.jpg?v=20260713",
 
@@ -45,7 +45,7 @@ export const stats = [
 
 export const aboutTimeline = [
   {
-    year: "2022",
+    year: "2023",
     title: "Began Programming Journey",
     description:
       "Started learning programming fundamentals and web development with HTML, CSS, JavaScript, and small static projects.",
@@ -53,7 +53,7 @@ export const aboutTimeline = [
     color: "primary",
   },
   {
-    year: "2023",
+    year: "2024",
     title: "Java & Backend Fundamentals",
     description:
       "Studied Java OOP, database fundamentals, REST API design, and backend development concepts.",
@@ -61,7 +61,7 @@ export const aboutTimeline = [
     color: "secondary",
   },
   {
-    year: "2023",
+    year: "2025",
     title: "React & Frontend Ecosystem",
     description:
       "Built interfaces with React, Redux, JavaScript/TypeScript, and Tailwind CSS. Learned component design, routing, and state management.",
@@ -69,15 +69,15 @@ export const aboutTimeline = [
     color: "accent",
   },
   {
-    year: "2024",
+    year: "2026",
     title: "Full Stack Projects",
     description:
-      "Built full-stack applications with React, Node.js/Express, Java/Spring Boot, MySQL, and MongoDB.",
+      "Built full-stack applications with React, Java/Spring Boot, MySQL, Neo4j and MongoDB.",
     icon: "Database",
     color: "primary",
   },
   {
-    year: "2025",
+    year: "2026",
     title: "Cross-platform Development",
     description:
       "Expanded DailyZone into web and mobile clients using ReactJS, React Native, and a shared Spring Boot backend.",
@@ -133,8 +133,8 @@ export const skillCategories = [
         icon: "SiOpenapiinitiative",
         color: "#85EA2D",
       },
-      { name: "Node.js", level: 75, icon: "SiNodedotjs", color: "#5FA04E" },
-      { name: "Express", level: 75, icon: "SiExpress", color: "#ffffff" },
+      // { name: "Node.js", level: 75, icon: "SiNodedotjs", color: "#5FA04E" },
+      // { name: "Express", level: 75, icon: "SiExpress", color: "#ffffff" },
     ],
   },
   {
@@ -187,7 +187,7 @@ export const skillCategories = [
 export const projects = [
   {
     id: 1,
-    title: "VShop - DailyZone Cross Platform",
+    title: "DailyZone Cross Platform",
     shortDesc: "Cross-platform e-commerce platform for web and mobile",
     description:
       "A cross-platform e-commerce platform built with React Native, ReactJS, Spring Boot, and MySQL. The system supports product management, cart, orders, authentication, and an admin/user web experience.",
@@ -242,116 +242,6 @@ export const projects = [
         "GET /api/products - Product list",
         "POST /api/orders - Place order",
         "GET /api/orders/user - User orders",
-      ],
-    },
-  },
-  {
-    id: 2,
-    title: "DailyZone Store",
-    shortDesc: "Full-stack e-commerce application with MERN stack",
-    description:
-      "DailyZone Store is an e-commerce application for browsing products, managing a cart, and completing a checkout flow.",
-    category: "fullstack",
-    image: "",
-    demo: "https://dailyzone-store.vercel.app/",
-    github: "https://github.com/Nguyen15012005/E-commerce-DailyZone-FullStack",
-    featured: true,
-    techStack: ["React", "Node.js", "Express", "MongoDB", "Tailwind"],
-    features: [
-      "Responsive shopping interface",
-      "Product listing and detail flow",
-      "Cart and checkout flow",
-      "Backend APIs with Express",
-      "MongoDB data storage",
-    ],
-    architecture: {
-      description:
-        "MERN architecture with a React frontend and an Express backend.",
-      layers: ["React Frontend", "Express/Node.js Backend", "MongoDB Database"],
-      diagram: "React SPA -> Node.js / Express API -> MongoDB",
-    },
-    database: {
-      description: "MongoDB document database for products, users, and orders.",
-      tables: ["users", "products", "orders", "sessions"],
-      highlights: "Flexible document model for product data",
-    },
-    api: {
-      description: "REST API for product and checkout workflows.",
-      endpoints: [
-        "GET /api/v1/products - Fetch products",
-        "POST /api/v1/checkout - Process checkout",
-        "GET /api/v1/users/profile - Get user profile",
-      ],
-    },
-  },
-  {
-    id: 3,
-    title: "MiniAppQuiz",
-    shortDesc: "Small quiz app for multiple-choice questions",
-    description:
-      "A compact quiz application for answering multiple-choice questions, calculating a score, and reviewing correct/incorrect answers.",
-    category: "frontend",
-    image: "",
-    demo: "https://github.com/Nguyen15012005/MiniAppQuiz",
-    github: "https://github.com/Nguyen15012005/MiniAppQuiz",
-    featured: false,
-    techStack: ["React", "JavaScript", "CSS"],
-    features: [
-      "Multiple-choice question flow",
-      "Automatic scoring",
-      "Correct/incorrect answer review",
-      "Simple client-side state management",
-    ],
-    architecture: {
-      description: "Frontend-only SPA that handles quiz state on the client.",
-      layers: ["React Components", "Client State", "Static Question Data"],
-      diagram: "React View <-> Component State",
-    },
-    database: {
-      description: "Uses static question data.",
-      tables: [],
-      highlights: "No backend required",
-    },
-    api: {
-      description: "Static or mock data loading.",
-      endpoints: ["GET /data/questions.json - Fetch questions"],
-    },
-  },
-  {
-    id: 4,
-    title: "Java Distributed Programming",
-    shortDesc: "Java coursework repository for sockets, RMI, and threads",
-    description:
-      "A repository for practicing distributed programming concepts in Java, including socket programming, Java RMI, multithreading, and client-server communication.",
-    category: "backend",
-    image: "",
-    demo: "https://github.com/Nguyen15012005/Learn-Java-Distributed-Programming",
-    github:
-      "https://github.com/Nguyen15012005/Learn-Java-Distributed-Programming",
-    featured: false,
-    techStack: ["Java", "Java RMI", "Socket Programming", "Threads"],
-    features: [
-      "TCP/UDP socket programming",
-      "Java RMI examples",
-      "Multithreaded server practice",
-      "Client-server communication exercises",
-    ],
-    architecture: {
-      description:
-        "Traditional Java client-server architecture using Socket/RMI.",
-      layers: ["Java Client", "Network Layer", "Java Server"],
-      diagram: "Java Client <-> Socket / RMI <-> Java Server",
-    },
-    database: {
-      description: "Focuses on networking and in-memory/file-based examples.",
-      tables: [],
-      highlights: "Coursework practice repository",
-    },
-    api: {
-      description: "Custom socket protocols and RMI interfaces.",
-      endpoints: [
-        "RMI RemoteInterface.executeTask()",
-        "Socket TCP port listeners",
       ],
     },
   },
@@ -442,62 +332,6 @@ export const education = [
     ],
     icon: "GraduationCap",
     color: "primary",
-  },
-  {
-    id: 2,
-    type: "course",
-    title: "Java Spring Boot Professional",
-    institution: "Udemy - Chad Darby",
-    institutionUrl: "https://udemy.com",
-    period: "2023",
-    status: "Self-study",
-    description:
-      "Spring Boot course covering Spring Core, Spring MVC, Spring REST, Spring Security, JPA/Hibernate, and Thymeleaf.",
-    highlights: ["Spring Boot", "Spring Security", "JPA / Hibernate"],
-    icon: "Award",
-    color: "secondary",
-  },
-  {
-    id: 3,
-    type: "course",
-    title: "React - The Complete Guide",
-    institution: "Udemy - Maximilian Schwarzmüller",
-    institutionUrl: "https://udemy.com",
-    period: "2023",
-    status: "Self-study",
-    description:
-      "React course covering components, hooks, Context, Redux, routing, Next.js basics, and testing fundamentals.",
-    highlights: ["React Hooks", "Redux", "React Router"],
-    icon: "Award",
-    color: "accent",
-  },
-  {
-    id: 4,
-    type: "course",
-    title: "Docker & Kubernetes: The Practical Guide",
-    institution: "Udemy - Maximilian Schwarzmüller",
-    institutionUrl: "https://udemy.com",
-    period: "2024",
-    status: "Self-study",
-    description:
-      "Docker fundamentals, Docker Compose, Kubernetes basics, and deployment strategies.",
-    highlights: ["Docker", "Docker Compose", "Deployment basics"],
-    icon: "Award",
-    color: "primary",
-  },
-  {
-    id: 5,
-    type: "course",
-    title: "SQL & Database Design Bootcamp",
-    institution: "Udemy - Jose Portilla",
-    institutionUrl: "https://udemy.com",
-    period: "2023",
-    status: "Self-study",
-    description:
-      "SQL from basic to advanced, database design, PostgreSQL, and query optimization.",
-    highlights: ["SQL", "Database design", "Query optimization"],
-    icon: "Award",
-    color: "secondary",
   },
 ];
 
