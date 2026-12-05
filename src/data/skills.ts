@@ -17,6 +17,7 @@ export type SkillIconKey =
   | 'redux'
   | 'tailwind'
   | 'mui'
+  | 'figma'
   | 'reactnative'
   | 'expo'
   | 'mysql'
@@ -82,14 +83,15 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     id: 'frontend',
-    title: { vi: 'Frontend Web', en: 'Frontend' },
-    subtitle: { vi: 'Giao diện hiện đại & quản lý state', en: 'Modern UI & state management' },
+    title: { vi: 'Frontend & UI/UX', en: 'Frontend & UI/UX' },
+    subtitle: { vi: 'Giao diện hiện đại, quản lý state & prototype', en: 'Modern UI, state management & prototyping' },
     icon: 'layout',
     skills: [
       { name: 'React', icon: 'react' },
       { name: 'Redux Toolkit', icon: 'redux' },
       { name: 'Tailwind CSS', icon: 'tailwind' },
       { name: 'Material UI', icon: 'mui' },
+      { name: 'Figma', icon: 'figma' },
     ],
   },
   {

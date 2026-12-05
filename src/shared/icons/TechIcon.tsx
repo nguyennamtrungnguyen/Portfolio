@@ -14,6 +14,7 @@ import {
   Layers,
   Layout,
   Network,
+  PenTool,
   Radio,
   Server,
   ShieldCheck,
@@ -94,6 +95,8 @@ export function SkillIcon({
     case 'tailwind':
     case 'mui':
       return <Layout className={className} aria-hidden="true" />;
+    case 'figma':
+      return <PenTool className={className} aria-hidden="true" />;
     case 'expo':
       return <Smartphone className={className} aria-hidden="true" />;
     case 'rabbitmq':

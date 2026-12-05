@@ -97,6 +97,169 @@ export const servicesData: ServiceItem[] = [
   },
 ];
 
+export type SdlcIconKey =
+  | 'requirements'
+  | 'analysis'
+  | 'architecture'
+  | 'database'
+  | 'figma'
+  | 'code'
+  | 'integration'
+  | 'testing'
+  | 'deploy';
+
+export interface SdlcStep {
+  step: string;
+  icon: SdlcIconKey;
+  title: LocalizedText;
+  description: LocalizedText;
+}
+
+export interface MethodologyItem {
+  id: 'agile' | 'waterfall';
+  badge: string;
+  title: LocalizedText;
+  description: LocalizedText;
+}
+
+export const sdlcSteps: SdlcStep[] = [
+  {
+    step: '01',
+    icon: 'requirements',
+    title: {
+      vi: 'Tiếp nhận & thu thập yêu cầu',
+      en: 'Requirement Gathering',
+    },
+    description: {
+      vi: 'Làm rõ bài toán, mục tiêu sản phẩm, vai trò người dùng và các yêu cầu chức năng / phi chức năng.',
+      en: 'Clarify problem statements, product goals, user roles, and functional / non-functional requirements.',
+    },
+  },
+  {
+    step: '02',
+    icon: 'analysis',
+    title: {
+      vi: 'Phân tích nghiệp vụ',
+      en: 'Business Analysis',
+    },
+    description: {
+      vi: 'Xây dựng luồng nghiệp vụ, phân rã use case và xác định quy tắc xử lý cho từng tác nhân trong hệ thống.',
+      en: 'Model business workflows, break down use cases, and define domain rules across user roles.',
+    },
+  },
+  {
+    step: '03',
+    icon: 'architecture',
+    title: {
+      vi: 'Thiết kế hệ thống',
+      en: 'System Architecture Design',
+    },
+    description: {
+      vi: 'Lựa chọn kiến trúc phù hợp (Layered, Modular Monolith, Microservices), phân tách module và luồng giao tiếp.',
+      en: 'Select appropriate architecture (Layered, Modular Monolith, Microservices), module boundaries, and communication flows.',
+    },
+  },
+  {
+    step: '04',
+    icon: 'database',
+    title: {
+      vi: 'Thiết kế cơ sở dữ liệu & API',
+      en: 'Database & API Design',
+    },
+    description: {
+      vi: 'Chuẩn hóa lược đồ CSDL (SQL/NoSQL), định nghĩa hợp đồng RESTful API, phân quyền và mã phản hồi rõ ràng.',
+      en: 'Design relational/NoSQL schemas and define clean RESTful API contracts, auth scopes, and status codes.',
+    },
+  },
+  {
+    step: '05',
+    icon: 'figma',
+    title: {
+      vi: 'Thiết kế giao diện & Prototype (Figma)',
+      en: 'UI Design & Figma Prototyping',
+    },
+    description: {
+      vi: 'Dựng wireframe, thiết kế UI đồng nhất và tạo prototype tương tác trên Figma trước khi viết code giao diện.',
+      en: 'Create wireframes, cohesive UI layouts, and interactive Figma prototypes before frontend implementation.',
+    },
+  },
+  {
+    step: '06',
+    icon: 'code',
+    title: {
+      vi: 'Phát triển Frontend & Backend',
+      en: 'Frontend & Backend Development',
+    },
+    description: {
+      vi: 'Hiện thực hóa giao diện Web/Mobile (React, React Native) và xử lý nghiệp vụ Backend (Java Spring Boot).',
+      en: 'Implement Web/Mobile interfaces (React, React Native) and backend business logic (Java Spring Boot).',
+    },
+  },
+  {
+    step: '07',
+    icon: 'integration',
+    title: {
+      vi: 'Tích hợp hệ thống',
+      en: 'System Integration',
+    },
+    description: {
+      vi: 'Kết nối đồng bộ Frontend – Backend, tích hợp cổng thanh toán, dịch vụ AI, message broker và bên thứ ba.',
+      en: 'Connect Frontend and Backend, payment gateways, AI services, message brokers, and external APIs.',
+    },
+  },
+  {
+    step: '08',
+    icon: 'testing',
+    title: {
+      vi: 'Kiểm thử & sửa lỗi',
+      en: 'Testing & Debugging',
+    },
+    description: {
+      vi: 'Kiểm thử luồng chức năng, rà soát các trường hợp biên, xử lý mã lỗi API và tối ưu độ ổn định.',
+      en: 'Validate functional flows, edge cases, and API error states while fixing bugs for reliable operation.',
+    },
+  },
+  {
+    step: '09',
+    icon: 'deploy',
+    title: {
+      vi: 'Triển khai & bảo trì',
+      en: 'Deployment & Maintenance',
+    },
+    description: {
+      vi: 'Đóng gói Docker, triển khai lên môi trường thực tế (Vercel, Cloud), theo dõi vận hành và nâng cấp tính năng.',
+      en: 'Containerize with Docker, deploy to production environments, monitor stability, and maintain features.',
+    },
+  },
+];
+
+export const sdlcMethodologies: MethodologyItem[] = [
+  {
+    id: 'agile',
+    badge: 'Agile / Scrum',
+    title: {
+      vi: 'Phương pháp Agile / Scrum',
+      en: 'Agile / Scrum Methodology',
+    },
+    description: {
+      vi: 'Hiểu và áp dụng quy trình lặp tăng trưởng theo Sprint, quản lý backlog, phối hợp nhóm qua nhánh Git, review code và demo sản phẩm định kỳ.',
+      en: 'Familiar with iterative Sprint cycles, backlog prioritization, branch-based Git collaboration, code reviews, and regular milestone demos.',
+    },
+  },
+  {
+    id: 'waterfall',
+    badge: 'Waterfall Model',
+    title: {
+      vi: 'Mô hình Thác nước (Waterfall)',
+      en: 'Waterfall Model',
+    },
+    description: {
+      vi: 'Nắm vững quy trình phát triển tuần tự chặt chẽ qua từng giai đoạn: đặc tả yêu cầu, phân tích – thiết kế tài liệu, lập trình, kiểm thử và bàn giao.',
+      en: 'Solid understanding of sequential phase-driven development across requirements specification, system design documentation, coding, testing, and delivery.',
+    },
+  },
+];
+
 export const processSteps: ProcessStep[] = [
   {
     step: '01',

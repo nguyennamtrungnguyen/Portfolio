@@ -1,5 +1,5 @@
 import { ArrowRight, Bot, CheckCircle2, Globe, Server, Smartphone } from 'lucide-react';
-import { servicesData, type ServiceIconKey } from '@/data/services';
+import { processSteps, servicesData, type ServiceIconKey } from '@/data/services';
 import { useLanguage } from '@/app/providers/languageContext';
 import { Badge, Reveal, Section, scrollToSection } from '@/shared';
 
@@ -91,6 +91,33 @@ export function ServicesSection() {
           </Reveal>
         ))}
       </div>
+
+      {/* Compact 4-Step Freelance Collaboration Flow */}
+      <Reveal delay={0.12} className="mt-10 sm:mt-12">
+        <div className="surface-card rounded-3xl p-6 sm:p-8">
+          <p className="text-xs font-mono font-semibold uppercase tracking-wider text-[#2563EB] dark:text-[#38BDF8] mb-2">
+            {locale === 'vi' ? 'Quy trình hợp tác dự án Freelance' : 'Freelance Collaboration Flow'}
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+            {processSteps.map((step) => (
+              <div
+                key={step.step}
+                className="rounded-2xl bg-slate-100/80 dark:bg-slate-900/70 border border-slate-200/75 dark:border-slate-800 p-4"
+              >
+                <span className="font-mono text-xs font-bold text-[#2563EB] dark:text-[#38BDF8]">
+                  {locale === 'vi' ? `Bước ${step.step}` : `Step ${step.step}`}
+                </span>
+                <h4 className="mt-1 text-sm font-bold text-[#0F172A] dark:text-[#E2E8F0]">
+                  {t(step.title)}
+                </h4>
+                <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  {t(step.description)}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Reveal>
     </Section>
   );
 }
