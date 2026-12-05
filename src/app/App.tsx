@@ -2,6 +2,9 @@ import { HeroSection } from '@/features/hero';
 import { AboutSection } from '@/features/about';
 import { SkillsSection } from '@/features/skills';
 import { ProjectsSection } from '@/features/projects';
+import { ServicesSection } from '@/features/services';
+import { ProcessSection } from '@/features/process';
+import { ContactSection } from '@/features/contact';
 import { Footer, Navbar } from '@/shared';
 import { AppProviders } from './providers/AppProviders';
 
@@ -15,6 +18,9 @@ export function App() {
           <AboutSection />
           <SkillsSection />
           <ProjectsSection />
+          <ServicesSection />
+          <ProcessSection />
+          <ContactSection />
         </main>
         <Footer />
       </div>
