@@ -1,24 +1,18 @@
 {
-  "name": "Nguyen Nam Trung Nguyen | Full Stack Developer",
-  "short_name": "TN Dev",
-  "description": "Portfolio of Nguyen Nam Trung Nguyen - Full Stack Developer specializing in React, Spring Boot, Java, PostgreSQL, Docker, REST APIs and Microservices.",
+  "name": "Nguyễn Nam Trung Nguyên | Software Engineering Portfolio",
+  "short_name": "Trung Nguyên",
+  "description": "Portfolio cá nhân của Nguyễn Nam Trung Nguyên - Software Engineering Intern (Backend / Full-stack / Mobile) & Freelance Developer.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#030712",
-  "theme_color": "#030712",
+  "background_color": "#0B1220",
+  "theme_color": "#2563EB",
   "icons": [
     {
       "src": "/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/avatar-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
