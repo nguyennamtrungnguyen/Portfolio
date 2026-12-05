@@ -43,8 +43,13 @@ const sizeStyles: Record<ButtonSize, string> = {
 export function Button(props: ButtonProps) {
   const { variant = 'primary', size = 'md', className, children, ...rest } = props;
 
+  const hasCustomDisplay =
+    typeof className === 'string' &&
+    /\b(hidden|flex|inline-flex|block|inline-block|grid)\b/.test(className);
+
   const classes = cn(
-    'inline-flex items-center justify-center transition-all duration-200 active:scale-[0.99] disabled:opacity-60 disabled:pointer-events-none cursor-pointer select-none',
+    !hasCustomDisplay && 'inline-flex',
+    'items-center justify-center transition-all duration-200 active:scale-[0.99] disabled:opacity-60 disabled:pointer-events-none cursor-pointer select-none',
     variantStyles[variant],
     sizeStyles[size],
     className,

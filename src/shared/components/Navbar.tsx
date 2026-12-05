@@ -56,15 +56,15 @@ export function Navbar() {
 
       <nav
         aria-label={locale === 'vi' ? 'Điều hướng chính' : 'Primary navigation'}
-        className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-4"
+        className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-2 sm:gap-4"
       >
         {/* Brand */}
         <a
           href="#hero"
           onClick={(e) => handleNavClick(e, '#hero')}
-          className="inline-flex items-center gap-2.5 group shrink-0"
+          className="inline-flex items-center gap-2 sm:gap-2.5 group min-w-0"
         >
-          <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden ring-1 ring-blue-500/30 dark:ring-sky-400/35 shadow-sm shadow-blue-600/20 bg-[#0B1220] flex items-center justify-center shrink-0">
+          <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl overflow-hidden ring-1 ring-blue-500/30 dark:ring-sky-400/35 shadow-sm shadow-blue-600/20 bg-[#0B1220] flex items-center justify-center shrink-0">
             <img
               src={profileData.logoUrl}
               alt={`${profileData.brandName} logo`}
@@ -73,7 +73,7 @@ export function Navbar() {
               className="w-full h-full object-cover scale-125 group-hover:scale-[1.32] transition-transform duration-200"
             />
           </span>
-          <span className="font-display font-bold text-base sm:text-lg text-[#0F172A] dark:text-[#E2E8F0] tracking-tight">
+          <span className="font-display font-bold text-[15px] sm:text-lg text-[#0F172A] dark:text-[#E2E8F0] tracking-tight truncate">
             Adrian <span className="text-[#2563EB] dark:text-[#38BDF8]">Nguyen</span>
           </span>
         </a>
@@ -103,14 +103,14 @@ export function Navbar() {
         </ul>
 
         {/* Controls & CTA */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
             onClick={toggleLocale}
             aria-label={
               locale === 'vi' ? 'Switch language to English' : 'Chuyển ngôn ngữ sang Tiếng Việt'
             }
-            className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-mono font-semibold text-slate-700 dark:text-slate-300 bg-slate-100/90 dark:bg-slate-800/80 hover:bg-slate-200/80 dark:hover:bg-slate-700/80 border border-slate-200/80 dark:border-slate-700/70 transition-colors"
+            className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-2 rounded-xl text-xs font-mono font-semibold text-slate-700 dark:text-slate-300 bg-slate-100/90 dark:bg-slate-800/80 hover:bg-slate-200/80 dark:hover:bg-slate-700/80 border border-slate-200/80 dark:border-slate-700/70 transition-colors"
           >
             <Globe className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#38BDF8]" aria-hidden="true" />
             <span>{locale.toUpperCase()}</span>

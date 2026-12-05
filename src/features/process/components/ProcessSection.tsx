@@ -116,18 +116,20 @@ export function ProcessSection() {
                 key={method.id}
                 className="rounded-2xl bg-slate-100/85 dark:bg-slate-900/75 border border-slate-200/80 dark:border-slate-800 p-5"
               >
-                <div className="flex items-center justify-between gap-2 mb-2.5">
-                  <div className="flex items-center gap-2 text-[#2563EB] dark:text-[#38BDF8]">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <div className="flex items-center gap-2 text-[#2563EB] dark:text-[#38BDF8] min-w-0">
                     {method.id === 'agile' ? (
-                      <GitBranch className="w-4 h-4" aria-hidden="true" />
+                      <GitBranch className="w-4 h-4 shrink-0" aria-hidden="true" />
                     ) : (
-                      <Layers className="w-4 h-4" aria-hidden="true" />
+                      <Layers className="w-4 h-4 shrink-0" aria-hidden="true" />
                     )}
                     <h4 className="text-sm sm:text-base font-bold text-[#0F172A] dark:text-[#E2E8F0]">
                       {t(method.title)}
                     </h4>
                   </div>
-                  <Badge variant="tech">{method.badge}</Badge>
+                  <Badge variant="tech" className="whitespace-nowrap shrink-0">
+                    {method.badge}
+                  </Badge>
                 </div>
                 <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                   {t(method.description)}

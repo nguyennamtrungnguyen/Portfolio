@@ -38,7 +38,7 @@ export function ProjectsSection() {
       {/* Other Primary Projects (JobLink & DailyZone) */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7">
         {otherFeatured.map((project, index) => (
-          <Reveal key={project.id} delay={index * 0.08} className="flex">
+          <Reveal key={project.id} delay={index * 0.08} className="flex min-w-0">
             <ProjectCard project={project} />
           </Reveal>
         ))}
@@ -70,7 +70,7 @@ export function ProjectsSection() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {secondaryProjects.map((project, index) => (
-              <Reveal key={project.id} delay={index * 0.06} className="flex">
+              <Reveal key={project.id} delay={index * 0.06} className="flex min-w-0">
                 <SecondaryProjectCard project={project} />
               </Reveal>
             ))}

@@ -48,14 +48,18 @@ export function ContactForm() {
       className="surface-card rounded-3xl p-6 sm:p-8 space-y-5"
       aria-label={locale === 'vi' ? 'Biểu mẫu liên hệ dự án' : 'Project contact form'}
     >
-      {/* Honeypot anti-spam field - hidden from real users */}
-      <div className="sr-only" aria-hidden="true">
+      {/* Honeypot anti-spam field - hidden from real users and zero layout width */}
+      <div
+        className="absolute w-0 h-0 overflow-hidden opacity-0 pointer-events-none -z-10"
+        aria-hidden="true"
+      >
         <label htmlFor="contact-bot-field">Leave this field empty</label>
         <input
           id="contact-bot-field"
           type="text"
           tabIndex={-1}
           autoComplete="off"
+          className="w-0 h-0 p-0 border-0"
           {...register('botField')}
         />
       </div>

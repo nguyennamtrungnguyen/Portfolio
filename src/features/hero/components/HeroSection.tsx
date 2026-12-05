@@ -70,13 +70,15 @@ export function HeroSection() {
           {/* Left Column */}
           <div className="lg:col-span-7">
             <Reveal>
-              <div className="flex flex-wrap items-center gap-2.5 mb-6">
+              <div className="flex flex-wrap items-center gap-2 mb-5 sm:mb-6">
                 {profileData.availableForFreelance && (
-                  <Badge variant="status" pulse>
+                  <Badge variant="status" pulse className="text-xs px-3 py-1.25">
                     {t(profileData.freelanceBadge)}
                   </Badge>
                 )}
-                <Badge variant="accent">{t(profileData.internshipBadge)}</Badge>
+                <Badge variant="accent" className="text-[11px] sm:text-xs px-2.5 sm:px-3 py-1 rounded-xl sm:rounded-full">
+                  {t(profileData.internshipBadge)}
+                </Badge>
               </div>
 
               <p className="text-sm sm:text-base font-mono font-medium text-[#2563EB] dark:text-[#38BDF8] mb-2.5">
@@ -95,8 +97,8 @@ export function HeroSection() {
                 {t(profileData.shortBio)}
               </p>
 
-              {/* Primary CTAs */}
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              {/* Primary CTAs: Clean 2x2 grid on mobile, inline flex on sm+ */}
+              <div className="mt-7 sm:mt-8 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3.5">
                 <Button
                   href="#contact"
                   size="lg"
@@ -104,9 +106,10 @@ export function HeroSection() {
                     e.preventDefault();
                     scrollToSection('#contact');
                   }}
+                  className="col-span-2 sm:col-span-1 w-full sm:w-auto"
                 >
                   <span>{locale === 'vi' ? 'Liên hệ dự án' : 'Contact for Project'}</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                 </Button>
 
                 <Button
@@ -117,8 +120,9 @@ export function HeroSection() {
                     e.preventDefault();
                     scrollToSection('#projects');
                   }}
+                  className="col-span-2 sm:col-span-1 w-full sm:w-auto"
                 >
-                  <FolderGit2 className="w-4 h-4" aria-hidden="true" />
+                  <FolderGit2 className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{locale === 'vi' ? 'Xem dự án' : 'View Projects'}</span>
                 </Button>
 
@@ -127,8 +131,9 @@ export function HeroSection() {
                   variant="outline"
                   size="lg"
                   onClick={openCvModal}
+                  className="w-full sm:w-auto px-3 sm:px-6"
                 >
-                  <Eye className="w-4 h-4 text-[#2563EB] dark:text-[#38BDF8]" aria-hidden="true" />
+                  <Eye className="w-4 h-4 text-[#2563EB] dark:text-[#38BDF8] shrink-0" aria-hidden="true" />
                   <span>{locale === 'vi' ? 'Xem CV' : 'View CV'}</span>
                 </Button>
 
@@ -137,9 +142,10 @@ export function HeroSection() {
                   download={profileData.cvDownloadName}
                   variant="outline"
                   size="lg"
+                  className="w-full sm:w-auto px-3 sm:px-6"
                 >
-                  <Download className="w-4 h-4" aria-hidden="true" />
-                  <span>Download CV</span>
+                  <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>{locale === 'vi' ? 'Tải CV' : 'Download CV'}</span>
                 </Button>
               </div>
 
@@ -194,17 +200,17 @@ export function HeroSection() {
                   )}
 
                   <div className="min-w-0">
-                    <h2 className="text-base sm:text-lg font-bold text-[#0F172A] dark:text-[#E2E8F0] truncate">
+                    <h2 className="text-base sm:text-lg font-bold text-[#0F172A] dark:text-[#E2E8F0] leading-snug">
                       {profileData.name}
                     </h2>
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 flex items-center gap-1.5 mt-0.5">
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 flex items-start gap-1.5 mt-1">
                       <GraduationCap
-                        className="w-4 h-4 text-[#2563EB] dark:text-[#38BDF8] shrink-0"
+                        className="w-4 h-4 text-[#2563EB] dark:text-[#38BDF8] shrink-0 mt-0.5"
                         aria-hidden="true"
                       />
-                      <span className="truncate">{t(profileData.education.university)}</span>
+                      <span className="leading-snug">{t(profileData.education.university)}</span>
                     </p>
-                    <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-0.5">
+                    <p className="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">
                       {t(profileData.education.major)} • 2027
                     </p>
                   </div>

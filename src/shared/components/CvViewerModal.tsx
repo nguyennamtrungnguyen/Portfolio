@@ -9,7 +9,7 @@ interface CvViewerModalProps {
   onClose: () => void;
 }
 
-const PAPER_WIDTH_PX = 816; // 8.5in * 96dpi
+const DEFAULT_PAPER_WIDTH = 816; // 8.5in * 96dpi
 
 export function CvViewerModal({ isOpen, onClose }: CvViewerModalProps) {
   const { locale } = useLanguage();
@@ -18,6 +18,7 @@ export function CvViewerModal({ isOpen, onClose }: CvViewerModalProps) {
 
   const [loading, setLoading] = useState(true);
   const [usePdfFallback, setUsePdfFallback] = useState(false);
+  const [paperWidth, setPaperWidth] = useState(DEFAULT_PAPER_WIDTH);
   const [scale, setScale] = useState(1);
   const [scaledHeight, setScaledHeight] = useState<number | null>(null);
 
@@ -45,8 +46,15 @@ export function CvViewerModal({ isOpen, onClose }: CvViewerModalProps) {
     if (!wrapper) return;
 
     const updateScale = () => {
-      const availableWidth = wrapper.clientWidth - 24;
-      const nextScale = Math.min(1, Math.max(0.35, availableWidth / PAPER_WIDTH_PX));
+      const paddingPx = wrapper.clientWidth < 640 ? 16 : 32;
+      const availableWidth = Math.max(260, wrapper.clientWidth - paddingPx);
+      const measuredPaperW =
+        docxContainerRef.current?.querySelector<HTMLElement>('section.docx')?.offsetWidth ||
+        paperWidth ||
+        DEFAULT_PAPER_WIDTH;
+
+      setPaperWidth(measuredPaperW);
+      const nextScale = Math.min(1, availableWidth / measuredPaperW);
       setScale(nextScale);
 
       if (docxContainerRef.current) {
@@ -61,7 +69,7 @@ export function CvViewerModal({ isOpen, onClose }: CvViewerModalProps) {
     const observer = new ResizeObserver(updateScale);
     observer.observe(wrapper);
     return () => observer.disconnect();
-  }, [isOpen, loading]);
+  }, [isOpen, loading, paperWidth]);
 
   // Render DOCX cleanly into modal container
   useEffect(() => {
@@ -103,11 +111,16 @@ export function CvViewerModal({ isOpen, onClose }: CvViewerModalProps) {
           anchor.setAttribute('rel', 'noopener noreferrer');
         });
 
-        // Recalculate scaled height after DOM paint
+        // Recalculate scaled height & width after DOM paint
         requestAnimationFrame(() => {
           if (!docxContainerRef.current || !scrollWrapperRef.current) return;
-          const availableWidth = scrollWrapperRef.current.clientWidth - 24;
-          const nextScale = Math.min(1, Math.max(0.35, availableWidth / PAPER_WIDTH_PX));
+          const sectionEl = docxContainerRef.current.querySelector<HTMLElement>('section.docx');
+          const measuredPaperW = sectionEl?.offsetWidth || DEFAULT_PAPER_WIDTH;
+          const paddingPx = scrollWrapperRef.current.clientWidth < 640 ? 16 : 32;
+          const availableWidth = Math.max(260, scrollWrapperRef.current.clientWidth - paddingPx);
+          const nextScale = Math.min(1, availableWidth / measuredPaperW);
+
+          setPaperWidth(measuredPaperW);
           setScale(nextScale);
           setScaledHeight(Math.ceil(docxContainerRef.current.scrollHeight * nextScale));
         });
@@ -139,37 +152,50 @@ export function CvViewerModal({ isOpen, onClose }: CvViewerModalProps) {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-5xl h-[92vh] rounded-2xl sm:rounded-3xl bg-[#F8FAFC] dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden">
+      <div className="w-full max-w-5xl min-w-0 h-[92dvh] rounded-2xl sm:rounded-3xl bg-[#F8FAFC] dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden">
         {/* Modal Header */}
-        <div className="px-4 sm:px-6 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111C30] flex flex-wrap items-center justify-between gap-3 shrink-0">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <span className="p-2 rounded-xl bg-blue-600/10 dark:bg-sky-400/15 text-[#2563EB] dark:text-[#38BDF8] shrink-0">
-              <FileText className="w-4 h-4" aria-hidden="true" />
-            </span>
-            <div className="min-w-0">
-              <h2
-                id="cv-viewer-title"
-                className="text-sm sm:text-base font-bold text-[#0F172A] dark:text-[#E2E8F0] truncate"
-              >
-                {profileData.name} — CV
-              </h2>
-              <p className="text-xs font-mono text-slate-500 dark:text-slate-400 truncate">
-                Software Engineer Intern • PDF &amp; DOCX
-              </p>
+        <div className="px-3.5 sm:px-6 py-3 sm:py-3.5 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111C30] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 shrink-0">
+          {/* Top bar: Title + Always-visible Close button on mobile */}
+          <div className="flex items-center justify-between gap-2 min-w-0">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <span className="p-2 rounded-xl bg-blue-600/10 dark:bg-sky-400/15 text-[#2563EB] dark:text-[#38BDF8] shrink-0">
+                <FileText className="w-4 h-4" aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <h2
+                  id="cv-viewer-title"
+                  className="text-sm sm:text-base font-bold text-[#0F172A] dark:text-[#E2E8F0] truncate"
+                >
+                  {profileData.name} — CV
+                </h2>
+                <p className="text-[11px] sm:text-xs font-mono text-slate-500 dark:text-slate-400 truncate">
+                  Software Engineer Intern • PDF &amp; DOCX
+                </p>
+              </div>
             </div>
+
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={locale === 'vi' ? 'Đóng cửa sổ xem CV' : 'Close CV preview'}
+              className="sm:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors shrink-0"
+            >
+              <X className="w-5 h-5" aria-hidden="true" />
+            </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          {/* Action Buttons: 3-column compact grid on mobile, inline flex on sm+ */}
+          <div className="grid grid-cols-3 sm:flex items-center gap-2 shrink-0">
             <Button
               href={profileData.cvUrl}
-              variant="ghost"
+              variant="outline"
               size="sm"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex"
+              className="w-full sm:w-auto px-2.5 sm:px-3.5"
             >
-              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{locale === 'vi' ? 'Mở PDF tab mới' : 'Open PDF'}</span>
+              <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span className="truncate">{locale === 'vi' ? 'Mở PDF' : 'Open PDF'}</span>
             </Button>
 
             <Button
@@ -177,8 +203,9 @@ export function CvViewerModal({ isOpen, onClose }: CvViewerModalProps) {
               download="Nguyen_Nam_Trung_Nguyen_Software_Engineer_Intern.docx"
               variant="outline"
               size="sm"
+              className="w-full sm:w-auto px-2.5 sm:px-3.5"
             >
-              <Download className="w-3.5 h-3.5" aria-hidden="true" />
+              <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>DOCX</span>
             </Button>
 
@@ -187,16 +214,17 @@ export function CvViewerModal({ isOpen, onClose }: CvViewerModalProps) {
               download={profileData.cvDownloadName}
               variant="primary"
               size="sm"
+              className="w-full sm:w-auto px-2.5 sm:px-3.5"
             >
-              <Download className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{locale === 'vi' ? 'Tải PDF' : 'Download PDF'}</span>
+              <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span className="truncate">{locale === 'vi' ? 'Tải PDF' : 'PDF'}</span>
             </Button>
 
             <button
               type="button"
               onClick={onClose}
               aria-label={locale === 'vi' ? 'Đóng cửa sổ xem CV' : 'Close CV preview'}
-              className="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              className="hidden sm:inline-flex p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
             >
               <X className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -206,7 +234,7 @@ export function CvViewerModal({ isOpen, onClose }: CvViewerModalProps) {
         {/* Modal Body */}
         <div
           ref={scrollWrapperRef}
-          className="flex-1 overflow-y-auto overflow-x-hidden bg-slate-200/80 dark:bg-slate-950/80 py-4 sm:py-6 px-3 flex flex-col items-center relative"
+          className="flex-1 overflow-y-auto overflow-x-hidden bg-slate-200/80 dark:bg-slate-950/80 py-3 sm:py-6 px-2 sm:px-4 flex flex-col items-center relative"
         >
           {loading && (
             <div className="my-auto flex flex-col items-center gap-3 text-slate-600 dark:text-slate-300">
@@ -226,15 +254,19 @@ export function CvViewerModal({ isOpen, onClose }: CvViewerModalProps) {
           ) : (
             <div
               style={{
-                width: `${Math.floor(PAPER_WIDTH_PX * scale)}px`,
+                width: `${Math.floor(paperWidth * scale)}px`,
                 height: scaledHeight ? `${scaledHeight}px` : 'auto',
               }}
-              className={loading ? 'opacity-0 pointer-events-none' : 'opacity-100 transition-opacity duration-200'}
+              className={
+                loading
+                  ? 'opacity-0 pointer-events-none'
+                  : 'opacity-100 transition-opacity duration-200 overflow-hidden'
+              }
             >
               <div
                 ref={docxContainerRef}
                 style={{
-                  width: `${PAPER_WIDTH_PX}px`,
+                  width: `${paperWidth}px`,
                   transform: `scale(${scale})`,
                   transformOrigin: 'top left',
                 }}

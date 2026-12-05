@@ -54,27 +54,34 @@ export function Footer() {
                 : 'Looking for a Software Engineering Intern or need a Web / Mobile project built?'}
             </h3>
           </div>
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 shrink-0">
             <Button
               href="#contact"
               onClick={(e) => {
                 e.preventDefault();
                 scrollToSection('#contact');
               }}
+              className="col-span-2 sm:col-span-1 w-full sm:w-auto"
             >
               {locale === 'vi' ? 'Liên hệ dự án' : 'Start a Conversation'}
             </Button>
-            <Button type="button" variant="secondary" onClick={openCvModal}>
-              <Eye className="w-4 h-4" aria-hidden="true" />
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={openCvModal}
+              className="w-full sm:w-auto px-3 sm:px-5"
+            >
+              <Eye className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>{locale === 'vi' ? 'Xem CV' : 'View CV'}</span>
             </Button>
             <Button
               href={profileData.cvUrl}
               download={profileData.cvDownloadName}
               variant="outline"
+              className="w-full sm:w-auto px-3 sm:px-5"
             >
-              <Download className="w-4 h-4" aria-hidden="true" />
-              <span>Download CV</span>
+              <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>{locale === 'vi' ? 'Tải CV' : 'Download CV'}</span>
             </Button>
           </div>
         </div>
