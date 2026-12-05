@@ -91,6 +91,6 @@ VITE_FORMSPREE_ENDPOINT=https://formspree.io/f/your_form_id
 ## Tuỳ chỉnh nhanh nội dung
 
 - **Bật/tắt trạng thái nhận Freelance hoặc thông tin cá nhân:** `src/data/profile.ts` (`availableForFreelance: true | false`)
-- **Cập nhật CV:** Thay thế file `public/cv.pdf`
+- **Cập nhật CV:** Đặt bản `.docx` và `.pdf` vào thư mục `public/` và cập nhật đường dẫn `cvUrl`, `cvDocxUrl` trong `src/data/profile.ts` (hỗ trợ xem trực tiếp trên web và tải về cả PDF lẫn DOCX)
 - **Thêm ảnh hoặc link demo dự án:** Mở `src/data/projects.ts` và điền `imageUrl` / `demoUrl` (các trường để trống sẽ tự động được ẩn gọn trên giao diện)
 - **Chỉnh sửa gói dịch vụ & quy trình làm việc:** `src/data/services.ts`

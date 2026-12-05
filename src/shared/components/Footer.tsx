@@ -1,5 +1,6 @@
-import { ArrowUp, Mail } from 'lucide-react';
+import { ArrowUp, Download, Eye, Mail } from 'lucide-react';
 import { navItems, profileData } from '@/data/profile';
+import { useCvModal } from '@/app/providers/cvModalContext';
 import { useLanguage } from '@/app/providers/languageContext';
 import { FacebookIcon, GitHubIcon, LinkedInIcon, ZaloIcon } from '../icons/SocialIcons';
 import { scrollToSection } from '../utils/cn';
@@ -7,6 +8,7 @@ import { Button } from './Button';
 
 export function Footer() {
   const { locale, t } = useLanguage();
+  const { openCvModal } = useCvModal();
   const currentYear = new Date().getFullYear();
 
   const socialLinks = [
@@ -62,13 +64,17 @@ export function Footer() {
             >
               {locale === 'vi' ? 'Liên hệ dự án' : 'Start a Conversation'}
             </Button>
+            <Button type="button" variant="secondary" onClick={openCvModal}>
+              <Eye className="w-4 h-4" aria-hidden="true" />
+              <span>{locale === 'vi' ? 'Xem CV' : 'View CV'}</span>
+            </Button>
             <Button
               href={profileData.cvUrl}
+              download={profileData.cvDownloadName}
               variant="outline"
-              target="_blank"
-              rel="noopener noreferrer"
             >
-              Download CV
+              <Download className="w-4 h-4" aria-hidden="true" />
+              <span>Download CV</span>
             </Button>
           </div>
         </div>

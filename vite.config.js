@@ -18,6 +18,9 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (id.includes('node_modules')) {
+            if (id.includes('docx-preview') || id.includes('jszip')) {
+              return 'docx-viewer'
+            }
             if (id.includes('framer-motion')) {
               return 'motion'
             }

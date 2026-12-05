@@ -27,6 +27,8 @@ export interface ProfileData {
   education: EducationInfo;
   focusHighlights: FocusHighlight[];
   cvUrl: string;
+  cvDocxUrl: string;
+  cvDownloadName: string;
   avatarUrl: string;
   contacts: {
     email: string;
@@ -117,7 +119,9 @@ export const profileData: ProfileData = {
       tags: ['Spring AI', 'pgvector', 'RAG', 'Payment Gateways'],
     },
   ],
-  cvUrl: '/cv.pdf',
+  cvUrl: '/Nguyen_Nam_Trung_Nguyen_Software_Engineer_Intern.pdf',
+  cvDocxUrl: '/Nguyen_Nam_Trung_Nguyen_Software_Engineer_Intern.docx',
+  cvDownloadName: 'Nguyen_Nam_Trung_Nguyen_Software_Engineer_Intern.pdf',
   avatarUrl: '/avatar.jpg',
   contacts: {
     email: 'nguyennamtrungnguyen@gmail.com',

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   ArrowRight,
   Download,
+  Eye,
   FolderGit2,
   GraduationCap,
   Layers,
@@ -10,6 +11,7 @@ import {
   Terminal,
 } from 'lucide-react';
 import { profileData } from '@/data/profile';
+import { useCvModal } from '@/app/providers/cvModalContext';
 import { useLanguage } from '@/app/providers/languageContext';
 import {
   Badge,
@@ -24,6 +26,7 @@ import {
 
 export function HeroSection() {
   const { locale, t } = useLanguage();
+  const { openCvModal } = useCvModal();
   const [imgError, setImgError] = useState(false);
 
   const socialItems = [
@@ -120,11 +123,20 @@ export function HeroSection() {
                 </Button>
 
                 <Button
-                  href={profileData.cvUrl}
+                  type="button"
                   variant="outline"
                   size="lg"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  onClick={openCvModal}
+                >
+                  <Eye className="w-4 h-4 text-[#2563EB] dark:text-[#38BDF8]" aria-hidden="true" />
+                  <span>{locale === 'vi' ? 'Xem CV' : 'View CV'}</span>
+                </Button>
+
+                <Button
+                  href={profileData.cvUrl}
+                  download={profileData.cvDownloadName}
+                  variant="outline"
+                  size="lg"
                 >
                   <Download className="w-4 h-4" aria-hidden="true" />
                   <span>Download CV</span>

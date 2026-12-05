@@ -1,7 +1,8 @@
-import { BookOpen, Calendar, Code2, Cpu, GraduationCap, Smartphone } from 'lucide-react';
+import { BookOpen, Calendar, Code2, Cpu, Download, Eye, GraduationCap, Smartphone } from 'lucide-react';
 import { profileData } from '@/data/profile';
+import { useCvModal } from '@/app/providers/cvModalContext';
 import { useLanguage } from '@/app/providers/languageContext';
-import { Badge, Reveal, Section } from '@/shared';
+import { Badge, Button, Reveal, Section } from '@/shared';
 
 const highlightIcons = {
   backend: Cpu,
@@ -11,6 +12,7 @@ const highlightIcons = {
 
 export function AboutSection() {
   const { locale, t } = useLanguage();
+  const { openCvModal } = useCvModal();
 
   return (
     <Section
@@ -71,6 +73,22 @@ export function AboutSection() {
                 <Badge variant="tech">Full-stack Intern</Badge>
                 <Badge variant="tech">Mobile Intern</Badge>
                 {profileData.availableForFreelance && <Badge variant="tech">Freelance</Badge>}
+              </div>
+
+              <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                <Button type="button" variant="secondary" size="sm" onClick={openCvModal}>
+                  <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{locale === 'vi' ? 'Xem bản CV đầy đủ' : 'Preview Full CV'}</span>
+                </Button>
+                <Button
+                  href={profileData.cvUrl}
+                  download={profileData.cvDownloadName}
+                  variant="outline"
+                  size="sm"
+                >
+                  <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{locale === 'vi' ? 'Tải PDF' : 'Download PDF'}</span>
+                </Button>
               </div>
             </div>
           </div>
