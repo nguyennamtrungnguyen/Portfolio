@@ -15,8 +15,10 @@ export interface FocusHighlight {
 
 export interface ProfileData {
   name: string;
+  brandName: string;
   shortName: string;
   initials: string;
+  logoUrl: string;
   /** Bật / tắt badge nhận dự án freelance trên Hero & Contact */
   availableForFreelance: boolean;
   freelanceBadge: LocalizedText;
@@ -44,8 +46,10 @@ export interface ProfileData {
 
 export const profileData: ProfileData = {
   name: 'Nguyễn Nam Trung Nguyên',
-  shortName: 'Trung Nguyên',
-  initials: 'TN',
+  brandName: 'Adrian Nguyen',
+  shortName: 'Adrian Nguyen',
+  initials: 'AN',
+  logoUrl: '/logo.webp',
   availableForFreelance: true,
   freelanceBadge: {
     vi: 'Available for freelance',

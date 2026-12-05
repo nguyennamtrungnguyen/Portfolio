@@ -64,12 +64,17 @@ export function Navbar() {
           onClick={(e) => handleNavClick(e, '#hero')}
           className="inline-flex items-center gap-2.5 group shrink-0"
         >
-          <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#1D4ED8] text-white font-display font-bold text-sm flex items-center justify-center shadow-sm shadow-blue-600/25 group-hover:scale-105 transition-transform">
-            {profileData.initials}
+          <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden ring-1 ring-blue-500/30 dark:ring-sky-400/35 shadow-sm shadow-blue-600/20 bg-[#0B1220] flex items-center justify-center shrink-0">
+            <img
+              src={profileData.logoUrl}
+              alt={`${profileData.brandName} logo`}
+              width={40}
+              height={40}
+              className="w-full h-full object-cover scale-125 group-hover:scale-[1.32] transition-transform duration-200"
+            />
           </span>
           <span className="font-display font-bold text-base sm:text-lg text-[#0F172A] dark:text-[#E2E8F0] tracking-tight">
-            {profileData.shortName}
-            <span className="text-[#2563EB] dark:text-[#38BDF8]">.dev</span>
+            Adrian <span className="text-[#2563EB] dark:text-[#38BDF8]">Nguyen</span>
           </span>
         </a>
 

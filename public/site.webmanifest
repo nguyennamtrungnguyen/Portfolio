@@ -1,7 +1,7 @@
 {
-  "name": "Nguyễn Nam Trung Nguyên | Software Engineering Portfolio",
-  "short_name": "Trung Nguyên",
-  "description": "Portfolio cá nhân của Nguyễn Nam Trung Nguyên - Software Engineering Intern (Backend / Full-stack / Mobile) & Freelance Developer.",
+  "name": "Adrian Nguyen — Nguyễn Nam Trung Nguyên | Portfolio",
+  "short_name": "Adrian Nguyen",
+  "description": "Portfolio cá nhân của Nguyễn Nam Trung Nguyên (Adrian Nguyen) - Software Engineering Intern (Backend / Full-stack / Mobile) & Freelance Developer.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -10,10 +10,16 @@
   "theme_color": "#2563EB",
   "icons": [
     {
+      "src": "/logo.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    },
+    {
       "src": "/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

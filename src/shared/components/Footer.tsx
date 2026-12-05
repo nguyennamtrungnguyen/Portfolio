@@ -83,14 +83,26 @@ export function Footer() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-slate-200/70 dark:border-slate-800/70">
           <div>
             <div className="flex items-center gap-2.5">
-              <span className="w-8 h-8 rounded-lg bg-[#2563EB] text-white font-display font-bold text-xs flex items-center justify-center">
-                {profileData.initials}
+              <span className="w-9 h-9 rounded-xl overflow-hidden ring-1 ring-blue-500/30 dark:ring-sky-400/35 bg-[#0B1220] flex items-center justify-center shrink-0">
+                <img
+                  src={profileData.logoUrl}
+                  alt={`${profileData.brandName} logo`}
+                  width={36}
+                  height={36}
+                  loading="lazy"
+                  className="w-full h-full object-cover scale-125"
+                />
               </span>
-              <span className="font-display font-bold text-base text-[#0F172A] dark:text-[#E2E8F0]">
-                {profileData.name}
-              </span>
+              <div className="flex flex-col">
+                <span className="font-display font-bold text-base text-[#0F172A] dark:text-[#E2E8F0] leading-tight">
+                  {profileData.brandName}
+                </span>
+                <span className="text-xs text-slate-500 dark:text-slate-400">
+                  {profileData.name}
+                </span>
+              </div>
             </div>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 max-w-md">
+            <p className="mt-2.5 text-sm text-slate-600 dark:text-slate-400 max-w-md">
               {t(profileData.education.university)} • {t(profileData.education.major)}
             </p>
           </div>
